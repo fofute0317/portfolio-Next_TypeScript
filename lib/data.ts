@@ -1134,6 +1134,37 @@ export const projects: Project[] = [
       'Created professional component architecture for reusable navigation',
       'Demonstrated advanced CSS media queries and responsive design patterns'
     ]
+  },
+  {
+    id: 'interactive-sidebar-navigation',
+    number: 28,
+    title: 'SideBarMaster - Interactive Sidebar Navigation System',
+    description: 'Modern React sidebar component with smooth toggle animations, responsive design, and intuitive user interaction patterns',
+    longDescription: 'A sophisticated sidebar navigation system built with React to demonstrate advanced UI component development and user interaction design. Features smooth toggle animations, responsive sidebar behavior, and modern navigation patterns. Built to showcase mastery of React state management, CSS animations, and contemporary web application navigation solutions for enhanced user experience.',
+    technologies: ['React', 'JavaScript ES6+', 'CSS3', 'HTML5', 'React Hooks', 'State Management', 'CSS Animations', 'Responsive Design', 'Component Architecture', 'User Interface Design'],
+    features: [
+      'Interactive sidebar with smooth toggle animations',
+      'Responsive design adapting to different screen sizes',
+      'React state management for sidebar open/close functionality',
+      'Modern navigation patterns with intuitive user interactions',
+      'Clean component architecture with reusable sidebar logic',
+      'CSS transitions and animations for enhanced user experience',
+      'Touch-friendly mobile sidebar interaction',
+      'Professional styling with contemporary design principles',
+      'Accessibility features for keyboard navigation',
+      'Optimized performance with efficient state handling'
+    ],
+    githubUrl: 'https://github.com/yorkyorkex/12-sidebar',
+    liveUrl: 'https://12-sidebar-yorkyorkex.netlify.app/',
+    imageUrl: '/28.png',
+    category: 'web',
+    status: 'completed',
+    highlights: [
+      'Built interactive sidebar system with smooth toggle animations',
+      'Implemented responsive navigation patterns for modern web applications',
+      'Created intuitive user interaction design with React state management',
+      'Demonstrated advanced CSS animations and component architecture'
+    ]
   }
 ];
 
