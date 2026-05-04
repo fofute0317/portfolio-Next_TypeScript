@@ -2,47 +2,41 @@
 
 import { useState, useEffect, useMemo } from 'react'
 import { cn } from '@/lib/utils'
-import { Menu, X, Moon, Sun } from 'lucide-react'
+import { Menu, X, Moon, Sun, Languages } from 'lucide-react'
 import Button from './ui/Button'
+import { useLanguage } from '@/lib/LanguageContext'
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [isDark, setIsDark] = useState(true)
   const [activeSection, setActiveSection] = useState('home')
+  const { t, toggleLang } = useLanguage()
 
   const navItems = useMemo(() => [
-    { id: 'home', label: 'Home', href: '#home' },
-    { id: 'about', label: 'About', href: '#about' },
-    { id: 'experience', label: 'Experience', href: '#experience' },
-    { id: 'projects', label: 'Projects', href: '#projects' },
-    { id: 'contact', label: 'Contact', href: '#contact' }
-  ], [])
+    { id: 'home', label: t.nav.home, href: '#home' },
+    { id: 'about', label: t.nav.about, href: '#about' },
+    { id: 'experience', label: t.nav.experience, href: '#experience' },
+    { id: 'projects', label: t.nav.projects, href: '#projects' },
+    { id: 'contact', label: t.nav.contact, href: '#contact' },
+  ], [t])
 
   useEffect(() => {
-    // Check if we're in the browser
-    if (typeof window === 'undefined') return;
-    
+    if (typeof window === 'undefined') return
     const theme = localStorage.getItem('theme')
-    
-    // Default to dark mode unless explicitly set to light
     if (theme === 'light') {
       setIsDark(false)
       document.documentElement.classList.remove('dark')
     } else {
-      // Default to dark mode (theme === 'dark' or no theme set)
       setIsDark(true)
       document.documentElement.classList.add('dark')
-      if (!theme) {
-        localStorage.setItem('theme', 'dark')
-      }
+      if (!theme) localStorage.setItem('theme', 'dark')
     }
   }, [])
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = navItems.map(item => document.getElementById(item.id.replace('#', '')))
+      const sections = navItems.map(item => document.getElementById(item.id))
       const scrollPosition = window.scrollY + 100
-
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = sections[i]
         if (section && section.offsetTop <= scrollPosition) {
@@ -51,7 +45,6 @@ const Navigation = () => {
         }
       }
     }
-
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [navItems])
@@ -59,7 +52,6 @@ const Navigation = () => {
   const toggleTheme = () => {
     const newTheme = !isDark
     setIsDark(newTheme)
-    
     if (newTheme) {
       document.documentElement.classList.add('dark')
       localStorage.setItem('theme', 'dark')
@@ -83,36 +75,22 @@ const Navigation = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <a 
-              href="#home" 
-              onClick={(e) => {
-                e.preventDefault()
-                scrollToSection('#home')
-              }}
+            <a
+              href="#home"
+              onClick={(e) => { e.preventDefault(); scrollToSection('#home') }}
               className="text-2xl font-bold hover:scale-105 transition-transform"
             >
-              <div style={{
-                position: 'relative',
-                display: 'inline-block',
-                height: 'auto'
-              }}>
-                {/* 隱藏的佔位元素來保持空間 */}
-                <span style={{
-                  visibility: 'hidden',
-                  display: 'inline-block',
-                  paddingBottom: '4px'
-                }} className="gradient-text text-2xl font-bold">
-                  HJ.Yu
+              <div style={{ position: 'relative', display: 'inline-block', height: 'auto' }}>
+                <span style={{ visibility: 'hidden', display: 'inline-block', paddingBottom: '4px' }}
+                  className="gradient-text text-2xl font-bold">
+                  窪田徹也
                 </span>
-                
-                {/* 實際顯示的動畫元素 */}
                 <span className="gradient-text name-glow-subtle"
-                style={{
-                  display: 'inline-block',
-                  paddingBottom: '4px',
-                  whiteSpace: 'nowrap'
-                }}>
-                  HJ.Yu
+                  style={{
+                    display: 'inline-block', paddingBottom: '4px', whiteSpace: 'nowrap',
+                    position: 'absolute', top: 0, left: 0
+                  }}>
+                  窪田徹也
                 </span>
               </div>
             </a>
@@ -125,10 +103,7 @@ const Navigation = () => {
                 <a
                   key={item.id}
                   href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    scrollToSection(item.href)
-                  }}
+                  onClick={(e) => { e.preventDefault(); scrollToSection(item.href) }}
                   className={cn(
                     'px-3 py-2 rounded-md text-sm font-medium transition-all duration-200',
                     activeSection === item.id
@@ -142,14 +117,27 @@ const Navigation = () => {
             </div>
           </div>
 
-          {/* Theme Toggle & Mobile Menu */}
-          <div className="flex items-center space-x-2">
+          {/* Controls: Lang + Theme + Mobile menu */}
+          <div className="flex items-center space-x-1">
+            {/* Language toggle */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleLang}
+              className="px-2 py-1 text-xs font-semibold gap-1"
+              aria-label={t.nav.toggleLang}
+            >
+              <Languages className="w-4 h-4" />
+              <span className="hidden sm:inline">{t.nav.toggleLang}</span>
+            </Button>
+
+            {/* Theme toggle */}
             <Button
               variant="ghost"
               size="sm"
               onClick={toggleTheme}
               className="p-2"
-              aria-label="Toggle theme"
+              aria-label={t.nav.toggleTheme}
             >
               {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </Button>
@@ -161,7 +149,7 @@ const Navigation = () => {
                 size="sm"
                 onClick={() => setIsOpen(!isOpen)}
                 className="p-2"
-                aria-label="Toggle menu"
+                aria-label={t.nav.toggleMenu}
               >
                 {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </Button>
@@ -179,10 +167,7 @@ const Navigation = () => {
               <a
                 key={item.id}
                 href={item.href}
-                onClick={(e) => {
-                  e.preventDefault()
-                  scrollToSection(item.href)
-                }}
+                onClick={(e) => { e.preventDefault(); scrollToSection(item.href) }}
                 className={cn(
                   'block px-3 py-2 rounded-md text-base font-medium transition-all duration-200',
                   activeSection === item.id

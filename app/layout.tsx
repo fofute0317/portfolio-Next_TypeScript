@@ -1,28 +1,29 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import { LanguageProvider } from '@/lib/LanguageContext'
 
 export const metadata: Metadata = {
-  title: 'Hsiang-Jen Yu | Full-Stack Developer & IT Professional',
-  description: 'IT professional skilled in full-stack development, cloud systems, and technical support. Experienced in React, Next.js, TypeScript, and modern web technologies.',
-  keywords: ['Full-Stack Developer', 'React', 'Next.js', 'TypeScript', 'Cloud Systems', 'IT Professional', 'Brisbane'],
-  authors: [{ name: 'Hsiang-Jen Yu' }],
-  creator: 'Hsiang-Jen Yu',
-  publisher: 'Hsiang-Jen Yu',
+  title: '窪田徹也 | フルスタックエンジニア',
+  description: 'フロント〜バックエンドまでまとめて対応できるフルスタックエンジニア。React / Next.js を中心に、WordPress・API 連携など幅広く対応。',
+  keywords: ['フルスタックエンジニア', 'React', 'Next.js', 'TypeScript', 'WordPress', 'Web開発', '日本'],
+  authors: [{ name: '窪田徹也' }],
+  creator: '窪田徹也',
+  publisher: '窪田徹也',
   robots: 'index, follow',
-  metadataBase: new URL('https://hsiang-jen-yu.vercel.app'),
+  metadataBase: new URL('https://kubota-tetsuya.vercel.app'),
   openGraph: {
     type: 'website',
-    locale: 'en_AU',
-    url: 'https://hsiang-jen-yu.vercel.app',
-    title: 'Hsiang-Jen Yu | Full-Stack Developer',
-    description: 'IT professional skilled in full-stack development, cloud systems, and technical support.',
-    siteName: 'Hsiang-Jen Yu Portfolio',
+    locale: 'ja_JP',
+    url: 'https://kubota-tetsuya.vercel.app',
+    title: '窪田徹也 | フルスタックエンジニア',
+    description: 'フロント〜バックエンドまでまとめて対応できるフルスタックエンジニア。',
+    siteName: '窪田徹也 ポートフォリオ',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hsiang-Jen Yu | Full-Stack Developer',
-    description: 'IT professional skilled in full-stack development, cloud systems, and technical support.',
-    creator: '@hsiangjeny',
+    title: '窪田徹也 | フルスタックエンジニア',
+    description: 'フロント〜バックエンドまでまとめて対応できるフルスタックエンジニア。',
+    creator: '@tetsuya_kubota',
   },
 }
 
@@ -32,18 +33,16 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="ja" className="dark scroll-smooth">
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              // Prevent theme flashing by setting theme before page renders
               try {
                 const theme = localStorage.getItem('theme') || 'dark';
                 document.documentElement.classList.toggle('dark', theme === 'dark');
               } catch (e) {
-                // Fallback to dark mode if localStorage is not available
                 document.documentElement.classList.add('dark');
               }
             `,
@@ -51,7 +50,9 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        {children}
+        <LanguageProvider>
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   )
