@@ -4,10 +4,10 @@ import { Experience, Education, Project, Skill, Award, Certification, VolunteerW
 // Contact
 // ─────────────────────────────────────────────────────────────────────────────
 export const contactInfo: ContactInfo = {
-  email: 'tetsuya.kubota@example.com',
-  phone: '+81 90-0000-0000',
+  email: 'zealdoc22@gmail.com',
+  phone: '07041934359',
   linkedin: 'https://linkedin.com/in/tetsuya-kubota',
-  github: 'https://github.com/tetsuya-kubota',
+  github: 'https://github.com/fofute',
   location: '日本',
 };
 
@@ -20,7 +20,7 @@ export const experiences: Experience[] = [
     company: '株式会社テックブリッジ',
     position: 'フロントエンドエンジニア',
     location: '東京',
-    duration: '2022年4月 - 現在',
+    duration: '2022年4月 - 2023年9月',
     description: [
       'React / Next.js を用いた SaaS プロダクトのフロントエンド開発をリード',
       'TypeScript 導入によりバグ件数を約40%削減',
@@ -80,16 +80,22 @@ export const experiences: Experience[] = [
 export const education: Education[] = [
   {
     id: '1',
-    institution: '○○大学',
-    degree: '情報工学部 情報システム学科',
+    institution: 'ヒューマンアカデミー',
+    degree: 'IT・Web開発コース',
     location: '東京',
-    duration: '2014年4月 - 2018年3月',
-    gpa: '3.6 / 4.0',
+    duration: '2013年4月 - 2015年3月',
     achievements: [
-      '卒業論文：Webアプリケーションのパフォーマンス最適化手法の研究',
-      '学内ハッカソン 優秀賞',
+      '全課題・プロジェクトを完了し、修了証を授与（2015年3月）',
+      'チーム開発プロジェクトにてリーダーを担当、Git によるコード管理を実践',
+      'AWS を使った独自 Web アプリのデプロイ実習を修了',
     ],
-    coursework: ['アルゴリズムとデータ構造', 'Webシステム開発', 'データベース設計', 'ネットワーク工学'],
+    coursework: [
+      'HTML / CSS / JavaScript',
+      'PHP / MySQL',
+      'フルスタック Web 開発',
+      'Git / チーム開発',
+      'AWS クラウドデプロイ',
+    ],
   },
 ];
 
@@ -141,11 +147,11 @@ export const skills: Skill[] = [
 export const awards: Award[] = [
   {
     id: '1',
-    title: '学内ハッカソン 優秀賞',
-    organization: '○○大学 情報工学部',
-    date: '2017年11月',
+    title: 'ヒューマンアカデミー 修了証',
+    organization: 'ヒューマンアカデミー',
+    date: '2015年3月',
     location: '東京',
-    description: 'Webアプリケーション部門にて、チームで開発した地域情報共有アプリが優秀賞を受賞。',
+    description: 'IT・Web開発コースの全課題・チーム開発プロジェクト・クラウドデプロイ実習を修了し、修了証を授与。',
   },
   {
     id: '2',
@@ -302,7 +308,7 @@ export const projects: Project[] = [
     ],
     githubUrl: 'https://github.com/tetsuya-kubota/task-app',
     liveUrl: 'https://task-app-demo.vercel.app/',
-    imageUrl: '/5.png',
+    imageUrl: '/4.png',
     category: 'fullstack',
     status: 'completed',
     highlights: [
@@ -327,7 +333,7 @@ export const projects: Project[] = [
     ],
     githubUrl: undefined,
     liveUrl: undefined,
-    imageUrl: '/2.png',
+    imageUrl: '/19.png',
     category: 'fullstack',
     status: 'completed',
     highlights: [
@@ -352,7 +358,7 @@ export const projects: Project[] = [
     ],
     githubUrl: 'https://github.com/tetsuya-kubota/portfolio-lp',
     liveUrl: 'https://portfolio-lp-demo.vercel.app/',
-    imageUrl: '/7.png',
+    imageUrl: '/29.png',
     category: 'web',
     status: 'completed',
     highlights: [
@@ -363,7 +369,7 @@ export const projects: Project[] = [
   },
   {
     id: 'api-integration',
-    number: 7,
+    number: 30,
     title: '外部 API 連携ダッシュボード',
     description: '複数の外部 API（気象・交通・SNS）を統合して表示するリアルタイムダッシュボード。',
     longDescription: '複数の外部 API を統合し、リアルタイムでデータを可視化するダッシュボードアプリ。気象情報・交通情報・SNS トレンドを一画面で確認できる。Next.js の API Routes を活用し、APIキーをサーバーサイドで安全に管理。',
@@ -377,7 +383,7 @@ export const projects: Project[] = [
     ],
     githubUrl: 'https://github.com/tetsuya-kubota/api-dashboard',
     liveUrl: 'https://api-dashboard-demo.vercel.app/',
-    imageUrl: '/10.png',
+    imageUrl: '/30.png',
     category: 'web',
     status: 'completed',
     highlights: [
@@ -402,7 +408,7 @@ export const projects: Project[] = [
     ],
     githubUrl: undefined,
     liveUrl: undefined,
-    imageUrl: '/4.png',
+    imageUrl: '/31.png',
     category: 'web',
     status: 'completed',
     highlights: [
