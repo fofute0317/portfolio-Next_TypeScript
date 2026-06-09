@@ -1,4 +1,4 @@
-# Hsiang-Jen Yu - Portfolio Website
+# Ian vizarra - Portfolio Website
 
 A modern, responsive portfolio website showcasing my professional journey as a Full-Stack Developer and IT Professional.
 
@@ -89,7 +89,7 @@ A modern, responsive portfolio website showcasing my professional journey as a F
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-username/hsiang-jen-portfolio.git
+   git clone https://github.com/fofute0317/portfolio-Next_TypeScript.git
    cd hsiang-jen-portfolio
    ```
 
@@ -129,8 +129,8 @@ A modern, responsive portfolio website showcasing my professional journey as a F
   longDescription: 'Detailed description',
   technologies: ['React', 'Node.js', 'MongoDB'],
   features: ['Feature 1', 'Feature 2'],
-  githubUrl: 'https://github.com/your-repo',
-  liveUrl: 'https://your-demo.com',
+  githubUrl: 'https://github.com/fofute0317/portfolio-Next_TypeScript',
+  liveUrl: 'https://webbuiltwithian',
   category: 'web', // 'web' | 'mobile' | 'ar-vr' | 'backend' | 'fullstack'
   status: 'completed', // 'completed' | 'in-progress' | 'planned'
   highlights: ['Key highlight 1', 'Key highlight 2']
@@ -170,10 +170,10 @@ The app can be deployed on any platform that supports Next.js:
 
 ## 📧 Contact
 
-- **Email**: yorkyuex@gmail.com
-- **Phone**: +61 416 556 319
-- **LinkedIn**: [linkedin.com/in/hsiang-jen-yu-184b22267](https://linkedin.com/in/hsiang-jen-yu-184b22267)
-- **Location**: Brisbane, Australia
+- **Email**: zealdoc22@gmail.com
+- **Phone**: +63 416 556 319
+- **LinkedIn**: [linkedin.com/in/Ian vizarra-184b22267](https://linkedin.com/in/Ian vizarra-184b22267)
+- **Location**: Davao, Philippines
 
 ## 📄 License
 
@@ -188,4 +188,4 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ---
 
-**Built with ❤️ by Hsiang-Jen Yu**
+**Built with ❤️ by Ian vizarra**
